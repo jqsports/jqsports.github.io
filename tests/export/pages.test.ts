@@ -130,7 +130,7 @@ describe(`pages in the export (${drafts ? "draft preview" : "production"}, base 
       const html = readExport(path);
       assert.match(visibleText(html), /First highlights coming soon\./);
       assert.match(html, /<meta name="robots" content="noindex, follow"/);
-      checkButtons(html, "coming-soon");
+      assert.equal(accountAnchors(html).length, 0, "no account buttons: post_slug values exist only for posts and home");
     } else {
       assert.ok(!exportHas(path), "the placeholder exists only when nothing is visible");
     }

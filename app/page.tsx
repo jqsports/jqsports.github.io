@@ -1,7 +1,11 @@
+import type { Metadata } from "next";
 import { AccountButtons } from "@/components/AccountButtons";
 import { PostCard } from "@/components/PostCard";
 import { accountButtons, visiblePosts } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({ title: null, description: SITE_TAGLINE, path: "/" });
 
 export default function HomePage() {
   const posts = visiblePosts();

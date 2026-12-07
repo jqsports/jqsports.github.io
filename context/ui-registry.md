@@ -14,4 +14,10 @@ These are the blocks already built, so later work can reuse them instead of rebu
 | YouTube embed | `components/YouTubeEmbed.tsx` | 16:9 lazy `youtube-nocookie` iframe with a title, plus a "Watch on YouTube" link |
 | Post page | `app/posts/[slug]/page.tsx` | header, embed, `.post-body` (styles in `app/globals.css`), tags, "More from JQ Sports" buttons; `ComingSoon` when no post is visible |
 
+| 404 page | `app/not-found.tsx` | "This page is not here" and a link back home; no account buttons |
+| Coming soon page | `app/posts/[slug]/page.tsx` (`ComingSoon`) | only when no post is visible; noindex; a link home, no account buttons |
+| Card image and icons | `app/og.png/route.tsx`, `app/apple-touch-icon.png/route.tsx`, `app/icon.svg` | drawn from `lib/brand.ts`; linked in the layout |
+
+Metadata: every page gets its full set from `pageMetadata()` in `lib/metadata.ts`.
+
 Helpers: `withBase(path)` and `siteUrl(path)` in `lib/site.ts`; `formatDate()` in `lib/dates.ts`; YouTube addresses in `lib/youtube.ts`.

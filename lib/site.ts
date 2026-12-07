@@ -4,8 +4,6 @@ import { absoluteUrl, basePathFromSiteUrl, prefixBase, resolveSiteUrl } from "./
 
 export const SITE_NAME = "JQ Sports";
 export const SITE_TAGLINE = "NBA and NFL highlights with the take behind the play";
-export const SITE_DESCRIPTION =
-  "JQ Sports breaks down NBA and NFL highlights with stats and a take on every play. Watch on YouTube, then follow along on Facebook and X.";
 
 /**
  * The resolved blog address. next.config.ts passes it to every bundle as

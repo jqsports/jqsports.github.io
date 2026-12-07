@@ -5,7 +5,7 @@
 ## Questions for the owner (each has the safe choice already used)
 
 1. **Blog address.** The default `SITE_URL` is `https://jqsports.github.io` (D6), but the `jqsports` organization does not exist yet and could be taken. *Safe choice used:* the export uses that default, and the Pages workflow refuses to deploy unless the repository variable `SITE_URL` is set, so a deploy can never ship an unconfirmed address. If you use the D6 fallback, set `SITE_URL` to `https://<your user>.github.io/jq-sports`; the build moves every page under that path (tested).
-2. **Brand colours.** Spec 0029 says "a team colour ball" but names no team or brand colour. *Safe choice used:* a dark background with one orange accent, kept in `app/globals.css` (the M5 3D hero reads the same values from `lib/brand.ts`), easy to change. Which colours should JQ Sports use?
+2. **Brand colours.** Spec 0029 says "a team colour ball" but names no team or brand colour. *Safe choice used:* a dark background with one orange accent. To change them, edit `app/globals.css` and `lib/brand.ts` together (a test fails if they differ; `lib/brand.ts` draws the card image, the apple icon and the M5 3D hero), plus the three colours in `app/icon.svg` (also tested). Which colours should JQ Sports use?
 3. **Draft posts.** START-HERE asks for the sample post to carry `draft: true`. *Safe choice used:* a draft never reaches the real export (not listed, no page, not in the sitemap). Setting `SHOW_DRAFTS=1` includes it for a local preview only, with a "Draft" label and a `noindex` tag. Tonight's preview on 127.0.0.1:5180 is built that way so you can see the sample.
 4. **PostHog privacy settings.** *Safe choice used:* no cookies (memory persistence), no autocapture, no session recording or heat maps, Do Not Track respected, no identify. The cost: every full page load counts as a new anonymous visitor, so "unique visitors" runs high; the button click counts are exact. Do you want session replay or heat maps (the TanStack course switches them on), or keep them off? Also: which region is your PostHog project in (US or EU host), and can "discard client IP data" be turned on in the project?
 5. **Site name and tagline.** *Safe choice used:* "JQ Sports" and "NBA and NFL highlights with the take behind the play", title pattern "<page> | JQ Sports". Change them in `lib/site.ts`.
@@ -94,3 +94,34 @@
 **Not done or limits**
 - There is no browser on this machine, so 375 px and 1280 px were checked by markup review, not screenshots.
 - The real first post waits for the owner (M7).
+
+### 03:00 M3 done: metadata, cards, sitemap, robots (local commit)
+**What was built**
+- `lib/metadata.ts` `pageMetadata()` gives every page title, description, canonical, a full Open Graph set (type, site name, url, image with size and alt) and a `summary_large_image` Twitter card. Metadata merges shallowly, so each page sets whole objects.
+- **Home:** the site name, with the tagline as description (the spec's value table).
+- **Posts:** front matter title and description, the YouTube thumbnail as the card image, `article:published_time`.
+- **Noindex:** drafts get `noindex, nofollow`. The coming-soon placeholder gets `noindex, follow`. The 404 page gets Next's own `noindex`, with no canonical.
+- `app/og.png/route.tsx`: a 1200 x 630 card drawn at export with `next/og` from `lib/brand.ts`, using its bundled font with no network.
+- `app/apple-touch-icon.png/route.tsx`: a 180 x 180 home screen icon, because Safari and iOS skip SVG icons.
+- `app/icon.svg`: the JQ monogram. The icon links are set in the layout with the base path, since metadata icons ignore `metadataBase`.
+- `app/sitemap.ts`: home plus published posts only, with `lastmod`. `app/robots.ts`: allow all, plus the Sitemap line. Both `force-static`.
+- `app/not-found.tsx`, exported as `404.html`.
+
+**Verify** (three read only verifiers: per page metadata; sitemap, robots and drafts; regressions and docs). Fixed:
+- **Medium:** the stock Next.js `favicon.ico` still shipped and was linked ahead of the JQ icon. Deleting is not allowed tonight, so it was moved, with the five scaffold SVGs, into the git ignored `owner-leftovers/` folder. Git history still has it. The export test now fails if `favicon.ico` ships.
+- **Low:**
+  - The home description now uses the tagline, as the spec's value table says. The extra description text, which mentioned "stats", is removed.
+  - The 404 and coming-soon pages no longer carry account buttons, which would have needed new `post_slug` values the spec does not define.
+  - The 404 card titles now match the page title.
+  - The card image no longer asks for bold weights the bundled font lacks.
+  - Tests now also check: twitter description, published time equal to the post date, home `lastmod`, a non-vacuous 404 check, icon links on every page, and the icon colours matching the brand.
+  - The docs are updated: architecture, UI registry, library docs, owner question 2.
+
+**Tests**
+- Lint: 0.
+- Typecheck: pass.
+- `npm test`: unit 75/75; bad content build 1/1; production, base path fixture and drafts exports 20/20 each.
+
+**Not done or limits**
+- Under the D6 fallback (a project path), `robots.txt` is not at the domain root, so the sitemap must be submitted in Search Console by hand (spec note).
+- The live card previews need the deployed site (M6 or later).

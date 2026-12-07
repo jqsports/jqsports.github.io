@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AccountButtons } from "@/components/AccountButtons";
 import { DraftLabel, LeagueTag } from "@/components/Tags";
 import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 import { accountButtons, EMPTY_SLUG, postParams, visiblePost } from "@/lib/content";
 import { formatDate } from "@/lib/dates";
+import { pageMetadata } from "@/lib/metadata";
 import { renderMarkdown } from "@/lib/posts";
-import { BASE_PATH } from "@/lib/site";
+import { BASE_PATH, SITE_TAGLINE } from "@/lib/site";
+import { youtubeThumbnailUrl } from "@/lib/youtube";
 
 // Only the posts known at build time exist; any other slug is the 404 page.
 export const dynamicParams = false;
@@ -19,13 +22,19 @@ export async function generateMetadata({ params }: PageProps<"/posts/[slug]">): 
   const { slug } = await params;
   const post = visiblePost(slug);
   if (!post) {
-    return slug === EMPTY_SLUG ? { title: "Coming soon", robots: { index: false, follow: true } } : {};
+    return slug === EMPTY_SLUG
+      ? pageMetadata({ title: "Coming soon", description: SITE_TAGLINE, path: `/posts/${EMPTY_SLUG}/`, noindex: { follow: true } })
+      : {};
   }
-  return {
+  return pageMetadata({
     title: post.title,
     description: post.description,
-    ...(post.draft ? { robots: { index: false, follow: false } } : {}),
-  };
+    path: `/posts/${post.slug}/`,
+    type: "article",
+    publishedTime: post.date,
+    image: { url: youtubeThumbnailUrl(post.youtubeId), width: 480, height: 360, alt: `Video still: ${post.title}` },
+    ...(post.draft ? { noindex: { follow: false } } : {}),
+  });
 }
 
 export default async function PostPage({ params }: PageProps<"/posts/[slug]">) {
@@ -70,13 +79,19 @@ export default async function PostPage({ params }: PageProps<"/posts/[slug]">) {
   );
 }
 
-/** Rendered only when no post is visible yet (see EMPTY_SLUG). */
+/**
+ * Rendered only when no post is visible yet (see EMPTY_SLUG). Nothing links here, so it carries
+ * no account buttons: the spec gives post_slug values only for posts and the home page.
+ */
 function ComingSoon() {
   return (
     <article className="mx-auto max-w-3xl px-4 py-16 text-center">
       <h1 className="text-4xl font-black tracking-tight">First highlights coming soon.</h1>
-      <p className="mt-4 text-lg text-muted">Watch the latest on YouTube while the first posts are on their way.</p>
-      <AccountButtons links={accountButtons()} postSlug={EMPTY_SLUG} className="mt-8 justify-center" />
+      <p className="mt-6">
+        <Link href="/" className="font-semibold text-accent-soft underline underline-offset-4">
+          Back to the home page
+        </Link>
+      </p>
     </article>
   );
 }

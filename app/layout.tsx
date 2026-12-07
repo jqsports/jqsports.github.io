@@ -1,13 +1,25 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
+import { SITE_NAME, SITE_TAGLINE, SITE_URL, withBase } from "@/lib/site";
 import "./globals.css";
+
+// Defaults for every page; each page sets its own canonical and card through pageMetadata().
+const defaults = pageMetadata({ title: null, description: SITE_TAGLINE });
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${SITE_URL}/`),
   title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
-  description: SITE_DESCRIPTION,
+  description: SITE_TAGLINE,
+  openGraph: defaults.openGraph,
+  twitter: defaults.twitter,
+  // Set here (with the base path) because metadata icons are not resolved against metadataBase.
+  // app/icon.svg ships by file convention; Safari and iOS use the PNG.
+  icons: {
+    icon: [{ url: withBase("/icon.svg"), type: "image/svg+xml", sizes: "any" }],
+    apple: [{ url: withBase("/apple-touch-icon.png"), sizes: "180x180", type: "image/png" }],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

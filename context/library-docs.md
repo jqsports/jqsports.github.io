@@ -6,7 +6,8 @@ Course chapters are in `/srv/vault/Agent OS Live/library/`. Build from them in y
   - `output: 'export'` cannot be combined with `cacheComponents` or `partialPrefetching`.
   - Metadata routes need `force-static`.
   - `params` is a Promise.
-  - Course: `the-ultimate-next-js-course/04-08-seo-metadata.md`, `05-07-assets-and-metadata.md`, `07-03-different-rendering-strategies.md`, `35-02` and `35-03` (SEO and metadata). Also `build-an-amazing-modern-portfolio-with-next-js-and-framer-motion/01-02-project-setup-spotlight.md` and `01-12-deployment-spotlight.md`.
+  - Course: `the-ultimate-next-js-course/04-08-seo-metadata.md`, `05-07-assets-and-metadata.md`, `07-03-different-rendering-strategies.md`, `35-02` and `35-03` (SEO and metadata); `tanstack-pro-course/06-03-sitemaps-and-robots-txt.md` (the sitemap and robots idea, not the TanStack wiring).
+  - Bundled docs for M3: `app/api-reference/functions/generate-metadata.md` (metadata merges shallowly, so each page sets whole `openGraph` and `twitter` objects), `app/api-reference/file-conventions/metadata/` (sitemap, robots, icons, opengraph-image), `app/api-reference/functions/image-response.md` (`next/og`, bundled font, one regular weight). Also `build-an-amazing-modern-portfolio-with-next-js-and-framer-motion/01-02-project-setup-spotlight.md` and `01-12-deployment-spotlight.md`.
 - **Tailwind CSS 4**: CSS first config with `@theme inline` in `app/globals.css`. Course: `tailwind-css-v4-crash-course/01-03`, `01-05`, `01-06`, `01-07`.
 - **gray-matter** (M2): reads front matter. Pass the js-yaml `JSON_SCHEMA` engine, so `date: 2026-12-07` stays text and never becomes a `Date`.
 - **markdown-it** (M2): renders post bodies with `html: false`, `linkify: false` and `typographer: false`. Raw HTML in a post is escaped.

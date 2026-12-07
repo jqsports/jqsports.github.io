@@ -44,3 +44,6 @@ next-env.d.ts
 /out-basepath/
 /out-drafts/
 /out-badcontent/
+
+# Scaffold files the agent could not delete overnight; the owner decides (docs/overnight-log.md)
+/owner-leftovers/

@@ -14,7 +14,7 @@ _These are recommendations to keep your build orderly, not requirements. Spec 00
 | 1 | Stack, scaffold and static export (M1) | Foundation | done |
 | 2 | Context files and coding standards (M1) | Foundation | done |
 | 3 | Posts, account links and pages (M2) | Slice 1 | done |
-| 4 | Metadata, sitemap and robots (M3) | Slice 1 | planned |
+| 4 | Metadata, sitemap and robots (M3) | Slice 1 | done |
 | 5 | PostHog click counting (M4) | Slice 1 | planned |
 | 6 | Desktop 3D hero and GSAP motion (M5) | Slice 1 | planned |
 | 7 | Publish gate (M6) | Slice 1 | planned |
@@ -54,10 +54,13 @@ Markdown post files, one `content/links.json` in D4 order, the post list, each p
 - [x] Test it: `/test posts, account links and pages` (unit 70, bad content build 1, three exports 14 each; mutation checked)
 Spec [0001](../specs/0001-jq-sports-blog-slice-1.md) · code in `content/`, `lib/links.ts`, `lib/posts.ts`, `lib/content.ts`, `components/`, `app/page.tsx`, `app/posts/`
 
-### 4. Metadata, sitemap and robots (M3)
+### 4. Metadata, sitemap and robots (M3) · done
 Every page carries a title, description, Open Graph and Twitter card; the export has a sitemap and a robots file.
 **Done when:** every exported page has the tags, and the sitemap lists every published post.
-- [ ] Build it: `/develop metadata, sitemap and robots`
+- [x] Build it: `/develop metadata, sitemap and robots`
+- [x] Verify it: `/check verify metadata, sitemap and robots` (3 read only verifiers; findings fixed, see the overnight log)
+- [x] Test it: `/test metadata, sitemap and robots` (unit 75, three exports 20 each)
+Spec [0001](../specs/0001-jq-sports-blog-slice-1.md) · code in `lib/metadata.ts`, `lib/brand.ts`, `app/layout.tsx`, `app/sitemap.ts`, `app/robots.ts`, `app/og.png/`, `app/apple-touch-icon.png/`, `app/icon.svg`, `app/not-found.tsx`
 
 ### 5. PostHog click counting (M4)
 Page views and an `outbound_click` event with `platform` and `post_slug`, in the browser only, with no personal data. With no key set, it does nothing.
