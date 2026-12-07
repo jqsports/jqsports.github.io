@@ -12,6 +12,7 @@
 6. **Home page clicks.** A button click on the home page has no post, so `post_slug` is sent as `home`. Fine?
 7. **Sample post.** No `@jqsportsent` video id is in the vault (the Muse notes list counts only), so the draft sample uses the fake id `PLACEHOLDER` and makes no sports claims. M7 needs your pick of a real video and your words.
 8. **AC-8 and the PostHog key in pages.** AC-8 says no key value appears "in the repo, chat, logs or pages". A PostHog *project* key (`phc_…`) is public and write only by design, and a browser analytics build must carry it in its JavaScript, so it will appear in the live pages once you add it. *Safe choice used:* the key still only enters through the env agent into the repo's Actions secrets, never the repo, chat or logs. The export check allows exactly that one configured project key and fails on anything else (personal `phx_` keys, other tokens). Is reading AC-8's "pages" this way all right with you?
+9. **GSAP motion on phones.** AC-5 says phones and reduced motion "get the full flat page", and the spec's GSAP design gates motion only on `prefers-reduced-motion`. *Safe choice used:* the spec as written. Phones never get the 3D layer (desktop wider than 1024 px only), but with motion allowed they do get the short title and hero entrance and the hide on scroll header; under reduced motion nothing moves anywhere. GSAP (about 115 KB before compression) loads on every page for this. Should phones be fully still too? If so, the fix is one media condition in `components/motion/` plus the spec line.
 
 ## Run log (Central time, newest last)
 
@@ -162,3 +163,50 @@
 - The live check (AC-4 events seen in the owner's project, AC-8 key through the env agent) waits for the owner's key and region (M8).
 - Known limit: a recovered landing page view takes the title of the page the reader moved to, and PostHog's next page view reports a near zero duration for it. The counts are right.
 - Each full page load is a new anonymous visitor (memory persistence, no cookies), as logged in question 4.
+
+### 03:47 M5 done: desktop 3D hero and GSAP motion (local commit)
+**What was built**
+- Packages: `three` 0.187.0, `gsap` 3.15.1, `@gsap/react` 2.1.2 (`@types/three` for the typecheck).
+- **3D hero** (`components/hero3d/`):
+  - The gate `Hero3D.tsx` checks one media query (wider than 1024 px and no reduced motion) and a throwaway WebGL probe. Only then does it `import()` the scene.
+  - A media change that stops matching stops the scene. Context loss, a blocked chunk or any error stops it for the visit.
+  - `scene.ts` uses only lesson 1 to 33 pieces: `Scene`, `PerspectiveCamera`, `WebGLRenderer`, `Mesh`, `SphereGeometry`, `TorusGeometry`, `MeshLambertMaterial`, `AmbientLight`, `SpotLight`.
+  - The ball is `accent`, the ring is `accent-soft`, and the ambient light is `foreground`, all from `lib/brand.ts`. It turns slowly and bobs.
+  - Pixel ratio is capped at 2. It pauses when the tab is hidden or the hero is off screen.
+  - On stop it frees everything and releases the WebGL context. The canvas sits in an empty, `aria-hidden`, `pointer-events-none` box behind the hero text.
+- **GSAP** (`components/motion/`):
+  - Plugins are registered once in `gsap.ts`.
+  - `HeroMotion` gives a light clip path reveal and the title word by word. The `h1` holds real `<span>`s, fully visible in the HTML.
+  - `HeaderMotion` hides the sticky header while scrolling down and brings it back on any scroll up or keyboard focus.
+  - All of it runs only inside `gsap.matchMedia("(prefers-reduced-motion: no-preference)")`.
+- `lib/motion.ts` holds the pure rules (queries, WebGL probe, pixel ratio cap, title words, hide decision), unit tested.
+
+**Verify** (three read only verifiers, then a second pass on the fixes; no browser here, so by reading the code and the gsap and three sources). Fixed:
+- **Medium:** the hide on scroll trigger measured the page height once, so after a client navigation to a longer page the header could stay hidden. It now reacts to scroll direction directly (`ScrollTrigger.observe`), with no measured range.
+- **Medium (second pass):** the header could hide while one of its links had keyboard focus (for example right after "Highlights" scrolls to the list). It never hides while focus is inside it now.
+- **Low:** resizing cleared the canvas mid-loop, so the ball blinked out while the window was being resized. The scene now draws again on every resize. Stopping now also releases the WebGL context, so contexts never pile up.
+- **Low:** the header tween is a single paused tween instead of a new one per scroll.
+- **Low:** the tests now check:
+  - that every GSAP call sits inside the reduced motion gate (brace matched, with a self test);
+  - the real listener and observer wiring, the header wiring, and the order inside stop().
+- **Low:** docs corrected, including the stale "GSAP off on phones" line in `AGENTS.md` and `ui-rules.md` (owner question 9).
+
+**Tests**
+- Lint: 0.
+- Typecheck: pass.
+- `npm test`: unit 107/107; bad content build 1/1; production, base path fixture and drafts exports 31/31 each.
+- Export checks:
+  - no first load script holds `three` (`WebGLRenderer`), and its lazy chunk is named by no page;
+  - the hero HTML has the kicker, "JQ Sports" as two word spans, the tagline and three buttons;
+  - the 3D box is empty and `aria-hidden`, and no page ships a canvas;
+  - no inline `opacity:0`, `visibility:hidden` or `clip-path` anywhere.
+- Mutation runs: a static import of the scene fails both first load checks and the source check; a tween outside the gate fails the gate check.
+
+**Not done or limits**
+- No browser on this machine: the ball's look and lighting, the motion feel, and phone and desktop layouts are unseen. Please look at the preview on a desktop wider than 1024 px, on a phone, and with reduced motion turned on.
+- GSAP runs on phones (spec as written; owner question 9).
+
+### 03:50 M6 to M8: blocked on the owner (not started, by the hard limits)
+- **M6** (GitHub repo, branch protection, Pages source, repository variable `SITE_URL`): needs the owner's GitHub organization and a remote. Tonight allows no repo, remote, push or deploy. The workflow file is written and has never run.
+- **M7** (first real post and bio texts): needs the owner's pick of a real `@jqsportsent` video and their own words (question 7).
+- **M8** (live verify and merge): needs M6, M7 and the PostHog key and region through the env agent (AC-4, AC-8 live parts).

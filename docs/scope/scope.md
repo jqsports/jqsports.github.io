@@ -16,7 +16,7 @@ _These are recommendations to keep your build orderly, not requirements. Spec 00
 | 3 | Posts, account links and pages (M2) | Slice 1 | done |
 | 4 | Metadata, sitemap and robots (M3) | Slice 1 | done |
 | 5 | PostHog click counting (M4) | Slice 1 | done (live check waits for the key) |
-| 6 | Desktop 3D hero and GSAP motion (M5) | Slice 1 | planned |
+| 6 | Desktop 3D hero and GSAP motion (M5) | Slice 1 | done (seen in a browser: owner) |
 | 7 | Publish gate (M6) | Slice 1 | planned |
 | 8 | First real post and bio texts (M7) | Slice 1 | planned |
 | 9 | Verify, review and sync slice 1 (M8) | Slice 1 | planned |
@@ -73,16 +73,16 @@ Page views and an `outbound_click` event with `platform` and `post_slug`, in the
 - [x] Test it: `/test PostHog click counting` (unit 94 with a stand in client, three exports 24 each). The live event check (AC-4, AC-8 live part) needs the owner's key: M8.
 Spec [0001](../specs/0001-jq-sports-blog-slice-1.md) · code in `lib/analytics.ts`, `components/Analytics.tsx`, `app/layout.tsx`, `next.config.ts`
 
-### 6. Desktop 3D hero and GSAP motion (M5)
+### 6. Desktop 3D hero and GSAP motion (M5) · done (seen in a browser: owner)
 A turning team colour ball with a ring, built only from Three.js lessons 1 to 33, on desktop only; GSAP title and nav motion. Phones and reduced motion get the full flat page.
 **Done when:** `three` loads only on desktop wider than 1024 px without reduced motion, the flat hero stays in the HTML, and motion turns off under reduced motion.
 - [x] Design it (spec): `/architect desktop 3D hero and GSAP motion`
-- [ ] Build it: `/develop desktop 3D hero and GSAP motion`
-   - [ ] Desktop gate and lazy Three.js hero with full fallback (AC-5)
-   - [ ] GSAP title, nav and hero reveal, off under reduced motion (AC-5)
-- [ ] Verify it: `/check verify desktop 3D hero and GSAP motion`
-- [ ] Test it: `/test desktop 3D hero and GSAP motion`
-Spec [0001](../specs/0001-jq-sports-blog-slice-1.md)
+- [x] Build it: `/develop desktop 3D hero and GSAP motion`
+   - [x] Desktop gate and lazy Three.js hero with full fallback (AC-5)
+   - [x] GSAP title, nav and hero reveal, off under reduced motion (AC-5)
+- [x] Verify it: `/check verify desktop 3D hero and GSAP motion` (3 read only verifiers plus a re-check of the fixes; no browser here, so by code and library source)
+- [x] Test it: `/test desktop 3D hero and GSAP motion` (unit 107, three exports 31 each). A look in a real desktop and phone browser is for the owner (the preview on 127.0.0.1:5180).
+Spec [0001](../specs/0001-jq-sports-blog-slice-1.md) · code in `lib/motion.ts`, `components/hero3d/`, `components/motion/`, `components/SiteHeader.tsx`, `app/page.tsx`
 
 ### 7. Publish gate (M6)
 Branch protection on `main`, no merge right for agent tokens, so a merged pull request is the only way to publish.

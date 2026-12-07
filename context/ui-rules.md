@@ -14,5 +14,5 @@
   - A "Watch on YouTube" link sits under it, so the post still works if the embed is blocked.
 - **Focus.** Every interactive element shows the accent `:focus-visible` outline. Never remove outlines.
 - **Contrast.** Body text and buttons meet WCAG AA on the dark surface.
-- **Motion.** The page is complete and readable with no JavaScript. 3D and GSAP are an extra layer for desktops only, and they are off under `prefers-reduced-motion`.
+- **Motion.** The page is complete and readable with no JavaScript. The 3D hero is an extra layer for desktops wider than 1024 px only. GSAP motion (title, hero reveal, hide on scroll header) runs on any screen, as spec 0001 gates it only on reduced motion (owner question 9). Both are off under `prefers-reduced-motion`.
 - **Drafts.** With `SHOW_DRAFTS=1`, a draft shows a visible "Draft" label and gets `noindex`.

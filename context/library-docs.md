@@ -17,7 +17,7 @@ Course chapters are in `/srv/vault/Agent OS Live/library/`. Build from them in y
   - Personal data: `mask_personal_data_properties: true` masks ad click ids (`fbclid`, `gclid` and friends) in page URLs (default is off) but NOT in referrers, so `before_send: trimReferrers` cuts every referrer property to origin and path, and the layout sets `referrer: "strict-origin"`. `save_campaign_params: false` stops per event campaign properties (session entry `utm_*` still go). A landing page view that PostHog missed (the reader moved on before the lazy chunk loaded) is sent by `startAnalytics()` with origin and path only.
   - Option names and defaults: `node_modules/@posthog/types/dist/posthog-config.d.ts`. The package does not export its config type, so the provider leaves `posthog.init` to check `posthogOptions()`.
   - Course: `tanstack-pro-course/07-05-tanstack-build-posthog.md` (the event idea, not the TanStack wiring).
-- **three** (M5): vanilla only, no React Three Fiber. Lessons 1 to 33 of `vanilla-three-js-course/`:
+- **three** 0.187.0 (M5): vanilla only, no React Three Fiber; one lazy chunk loaded only by `import()` from the gate (a test keeps `WebGLRenderer` out of every first load script). Lights are physically based in this version (SpotLight `decay` 2), so the spot intensity is about 70, not the lesson's 1. Lessons 1 to 33 of `vanilla-three-js-course/`:
   - setup and structure: `02-02`, `02-03`, `02-04`
   - rotation: `03-03`
   - `SphereGeometry`: `04-04`
@@ -26,7 +26,7 @@ Course chapters are in `/srv/vault/Agent OS Live/library/`. Build from them in y
   - `SpotLight`: `06-05`
   - `MeshLambertMaterial`: seen in passing in `05-07`; spec 0029 picks it
   - Left out: the 07-xx materials, textures, models, shadows, and lil-gui in production.
-- **gsap** and **@gsap/react** (M5): `useGSAP`, `ScrollTrigger`, `gsap.matchMedia`. Course: `build-and-deploy-an-awwwards-winning-website-with-react-js-and-gsap/01-04-hero-section.md`, `01-06-animated-title.md`, `01-07-create-navbar.md`. Article: `jsm-learning-path-articles/08-01` and `08-02`.
+- **gsap** 3.15.1 and **@gsap/react** 2.1.2 (M5): `useGSAP` with a `scope`, `ScrollTrigger`, `gsap.matchMedia`; registered once in `components/motion/gsap.ts`. The course runs the title on scroll with `useEffect` and `gsap.context`; this build plays it once on load through `useGSAP`, and the navbar idea uses `ScrollTrigger` direction instead of `react-use`. Course: `build-and-deploy-an-awwwards-winning-website-with-react-js-and-gsap/01-04-hero-section.md`, `01-06-animated-title.md`, `01-07-create-navbar.md`. Article: `jsm-learning-path-articles/08-01` and `08-02`.
 - **GitHub Pages actions** (workflow only, not run): `actions/checkout@v5`, `actions/setup-node@v5`, `actions/upload-pages-artifact@v4`, `actions/deploy-pages@v4`. Not `actions/configure-pages`: it would fight the `SITE_URL` base path (spec 0001).
 - **gray-matter safety:** it can also parse `---js` (through `eval`) and `---json` front matter. `lib/posts.ts` refuses any fence other than exactly `---` and replaces those engines. Keep it that way.
 

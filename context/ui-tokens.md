@@ -12,4 +12,4 @@ Defined as CSS variables in `app/globals.css` and mapped to Tailwind colours wit
 | `--accent-soft` | `#ffb37d` | `accent-soft` | hover, league tag text |
 | `--font-sans` | system UI stack | `font-sans` | all text |
 
-These are placeholders until the owner picks brand colours (log question 2). The 3D hero reads the same accent for the ball and ring, so a change here carries through.
+These are placeholders until the owner picks brand colours (log question 2). The 3D hero takes its colours from `lib/brand.ts`: the ball is `accent`, the ring `accent-soft`, the ambient light `foreground`, so a change there carries through.

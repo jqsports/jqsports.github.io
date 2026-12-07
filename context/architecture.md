@@ -24,10 +24,12 @@ This is a static site. It has no backend, no database and no forms. Every page i
 | `app/icon.svg` | the JQ monogram, linked explicitly from the layout |
 | `app/og.png/route.tsx`, `app/apple-touch-icon.png/route.tsx` | the 1200 x 630 card image and the 180 x 180 home screen icon, drawn at export with `next/og` (`force-static`; `.png` names so Pages serves the right type) |
 | `components/` | UI blocks (see `ui-registry.md`) |
-| `components/hero3d/` (M5) | the client gate and the lazily imported Three.js scene |
+| `lib/motion.ts` | pure motion rules: `HERO_QUERY` (wider than 1024 px and motion allowed), `MOTION_OK`, `canUseWebGL()`, `cappedPixelRatio()` (at most 2), `titleWords()`, `headerHidden()` |
+| `components/hero3d/` | `Hero3D.tsx`, the client gate (media query, WebGL probe, then `import("./scene")`; stops on a media change, gives up for the visit on context loss or any error); `scene.ts`, the vanilla Three.js scene (lessons 1 to 33 only), the only file that imports `three` |
+| `components/motion/` | `gsap.ts` registers `useGSAP` and `ScrollTrigger` once (the only file that imports `gsap`); `HeroMotion.tsx` (clip path reveal and word by word title) and `HeaderMotion.tsx` (hide on scroll), both only inside `gsap.matchMedia(MOTION_OK)` |
 | `content/` | `posts/*.md` and `links.json`, the only content sources |
-| `tests/unit/` | `node --test` on the `lib/` modules |
-| `tests/export/` | checks on the built export (pages, base path, no keys, metadata, sitemap, robots, icons, `posthog-js` never in a first load script), judged against the same `SITE_URL`, `POSTS_DIR` and drafts setting that built it |
+| `tests/unit/` | `node --test` on the `lib/` modules, plus source scans for the rules a build cannot show (`posthog-js` only through `import()`, no `identify`, `three` only in `scene.ts` with lesson 1 to 33 pieces, the 3D gate order, GSAP registered once and every motion call inside `matchMedia(MOTION_OK)`) |
+| `tests/export/` | checks on the built export (pages, base path, no keys, metadata, sitemap, robots, icons, `posthog-js` and `three` never in a first load script, the flat hero with its full title, an empty aria hidden 3D box, no inline hidden start state, origin only referrers), judged against the same `SITE_URL`, `POSTS_DIR` and drafts setting that built it |
 | `tests/build/` | a real `next build` over `tests/fixtures/bad-posts` that must fail and name the file (AC-12) |
 | `tests/fixtures/posts/` | fake posts (a same day tie, a root link and image, a hidden draft) for the base path build |
 | `.github/workflows/pages.yml` | CI and deploy on push to `main`; written, **never run** until the owner sets up the repo |

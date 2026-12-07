@@ -64,7 +64,7 @@ Stored in `docs/specs/`. The build spec is `docs/specs/0001-jq-sports-blog-slice
 - Keys by name only (`NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST`). No key value in any file. With no key, analytics does nothing.
 - `posthog-js` loads only through `import()` in `components/Analytics.tsx` (via `startAnalytics()` in `lib/analytics.ts`), never in a first load chunk. An account button is an `<a>` with `data-platform` (`youtube`, `facebook` or `x`) and `data-post-slug`, or its clicks are not counted; render them through `AccountButtons`.
 - Every internal link and asset goes through the base path (`withBase` in `lib/site.ts`, or Next's own `Link`), so the site works under a project path on Pages.
-- `three` is never in a first load chunk. 3D and GSAP are off on phones and under `prefers-reduced-motion`; the flat page must always work.
+- `three` is never in a first load chunk. The 3D hero runs only on desktops wider than 1024 px with motion allowed and WebGL working; GSAP motion is off under `prefers-reduced-motion` (spec 0001). The flat page must always work, and the server HTML never starts hidden.
 - `lib/` modules use relative imports with the `.ts` extension and `import type`, so `node --test` can run them without a build.
 - `npm run lint`, `npm run typecheck` and `npm test` pass before every commit.
 

@@ -2,35 +2,11 @@
 // AC-4 (the buttons keep the data the click event reads). posthog-js must never be in a first load script.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { exportDir, htmlFiles, listFiles, readExport } from "../helpers/export.ts";
-import { basePathFromSiteUrl, resolveSiteUrl } from "../../lib/site-url.ts";
-
-// The same SITE_URL that built the export, read the way next.config.ts reads it.
-const BASE = basePathFromSiteUrl(resolveSiteUrl(process.env.SITE_URL));
+import { exportDir, exportPath, firstLoadScripts, htmlFiles, listFiles, readExport } from "../helpers/export.ts";
 
 // Strings only the posthog-js library holds (not our provider, which names the host and options).
 const LIBRARY_MARKERS = ["__posthog_loading_callback_fired", "_posthogChunkIds"];
 const hasLibrary = (text: string) => LIBRARY_MARKERS.some((m) => text.includes(m));
-
-/** Every script a page asks for before any code runs: script tags and script preloads. */
-function firstLoadScripts(): Set<string> {
-  const found = new Set<string>();
-  for (const page of htmlFiles()) {
-    const html = readExport(page);
-    for (const m of html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)) found.add(m[1]);
-    for (const m of html.matchAll(/<link\b[^>]*\brel="(?:preload|modulepreload)"[^>]*>/g)) {
-      const href = /\bhref="([^"]+)"/.exec(m[0])?.[1];
-      if (href && (/\bas="script"/.test(m[0]) || /modulepreload/.test(m[0]) || href.endsWith(".js"))) found.add(href);
-    }
-  }
-  return found;
-}
-
-function exportPath(src: string): string {
-  const path = new URL(src, "https://site.invalid").pathname;
-  assert.ok(path.startsWith(`${BASE}/`), `${src} is not under the base path`);
-  return decodeURIComponent(path.slice(BASE.length + 1));
-}
 
 test("no first load script holds posthog-js; it is only ever a lazy chunk (AC-10)", () => {
   const scripts = [...firstLoadScripts()];
