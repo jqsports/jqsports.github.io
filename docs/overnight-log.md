@@ -1,6 +1,42 @@
 # Overnight log: JQ Sports blog, slice 1 (M1 to M5)
 
-<!-- SUMMARY: written at the end of the run, above this line's section. -->
+## Summary (03:52 Central, 2026-12-07)
+
+**Built.** M1 to M5 of slice 1, each one local commit on `main` in this folder, with no remote:
+
+| Milestone | What | Commit |
+|---|---|---|
+| M1 | Next.js 16.5 static export scaffold; `SITE_URL` sets the base path; the Pages workflow is written but has never run; the 9 context files | `0c81a2d` |
+| M2 | Markdown posts (checked at build), `links.json` in D4 order with the exact owner URLs, the home and post pages, the YouTube embed, account buttons, one draft sample post (fake id) | `7bd7111` |
+| M3 | Full metadata on every page, the Open Graph and Twitter card image, icons, sitemap, robots, 404 | `3936301` |
+| M4 | PostHog page views and `outbound_click { platform, post_slug }`. With no key (as tonight) it does nothing and `posthog-js` never loads. Ad click ids are masked, referrers are cut to origin and path | `3c5245d` |
+| M5 | Desktop only 3D hero (vanilla Three.js, lessons 1 to 33: sphere, ring, ambient and spot light, Lambert), loaded lazily above 1024 px without reduced motion; GSAP title, hero reveal and hide on scroll header, all off under reduced motion | `791defb` |
+
+**Tested.**
+- Every milestone passes `npm run lint`, `npm run typecheck` and `npm test`. Final counts:
+  - unit tests: 107
+  - a build over a bad post that must fail: 1
+  - three real exports (production, a `/jq-sports` base path build, a drafts build): 31 checks each
+- Each milestone had an adversarial verify (three read only reviewers plus skeptics), and from M4 a second pass on the fixes. Every confirmed finding was fixed, and mutation runs show the key checks can fail.
+- There is no browser on this machine, so looks and motion were checked by reading the code, not by eye.
+
+**Preview.** http://127.0.0.1:5180 serves the drafts build (`npm run preview:drafts`), so you can see the sample post with its "Draft" label. The real export (`out/`, `npm run preview`) hides it.
+
+**Not done.**
+- M6 to M8 wait for you:
+  - the GitHub repo, Pages and `SITE_URL`;
+  - the first real post and bio texts;
+  - the live check of the PostHog events with your key and region.
+- Things only you can check in a real browser: the 3D ball and lighting on a desktop wider than 1024 px, the phone layout, and reduced motion.
+- The stock favicon and scaffold images are parked in the git ignored `owner-leftovers/` (deleting was not allowed tonight).
+- The usual end of job note in the vault was not written, because tonight's rules allow no edit outside this folder.
+
+**Questions for you.** Nine are below, each with the safe choice already in use. The ones that most need an answer:
+1. The blog address (`SITE_URL`)
+2. Brand colours
+4. The PostHog region and privacy settings
+7. A real video for the first post
+9. Whether phones should get GSAP motion
 
 ## Questions for the owner (each has the safe choice already used)
 
