@@ -246,3 +246,15 @@
 - **M6** (GitHub repo, branch protection, Pages source, repository variable `SITE_URL`): needs the owner's GitHub organization and a remote. Tonight allows no repo, remote, push or deploy. The workflow file is written and has never run.
 - **M7** (first real post and bio texts): needs the owner's pick of a real `@jqsportsent` video and their own words (question 7).
 - **M8** (live verify and merge): needs M6, M7 and the PostHog key and region through the env agent (AC-4, AC-8 live parts).
+
+## Owner answers (2026-12-07, relayed by the auditor Claude)
+
+1. Blog address: the free organization `jqsports` now exists (https://github.com/jqsports). `SITE_URL` is `https://jqsports.github.io`, so the repository must be named `jqsports.github.io` (an organization site serves at the root only from that name).
+2. Colours: keep dark with the orange accent.
+3. Drafts: keep the safe choice.
+4. PostHog: the owner already has an account; region US (owner, 2026-12-07), so NEXT_PUBLIC_POSTHOG_HOST is https://us.i.posthog.com. Keep the private settings (no cookies, no replay, no heat maps); turn on "discard client IP data" in the project.
+5. Name and tagline: keep.
+6. Home page `post_slug` "home": keep.
+7. Sample post video: the first post uses the first video the owner uploads under the new plan (not an existing upload); M7 waits for that upload. The draft sample stays a draft until then.
+8. AC-8 reading (public project key in pages, entering only through the env agent): accepted.
+9. Phone motion: no preference, so keep the spec (light motion on phones, nothing under reduced motion).
