@@ -16,6 +16,7 @@ These are the blocks already built, so later work can reuse them instead of rebu
 
 | 404 page | `app/not-found.tsx` | "This page is not here" and a link back home; no account buttons |
 | Coming soon page | `app/posts/[slug]/page.tsx` (`ComingSoon`) | only when no post is visible; noindex; a link home, no account buttons |
+| Analytics | `components/Analytics.tsx` | renders nothing; in the layout after the footer. No key: does nothing. Key: lazy `posthog-js`, page views, and `outbound_click` from any `a[data-platform][data-post-slug]` (so new buttons only need those two attributes) |
 | Card image and icons | `app/og.png/route.tsx`, `app/apple-touch-icon.png/route.tsx`, `app/icon.svg` | drawn from `lib/brand.ts`; linked in the layout |
 
 Metadata: every page gets its full set from `pageMetadata()` in `lib/metadata.ts`.

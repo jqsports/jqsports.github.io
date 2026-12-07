@@ -15,7 +15,7 @@ _These are recommendations to keep your build orderly, not requirements. Spec 00
 | 2 | Context files and coding standards (M1) | Foundation | done |
 | 3 | Posts, account links and pages (M2) | Slice 1 | done |
 | 4 | Metadata, sitemap and robots (M3) | Slice 1 | done |
-| 5 | PostHog click counting (M4) | Slice 1 | planned |
+| 5 | PostHog click counting (M4) | Slice 1 | done (live check waits for the key) |
 | 6 | Desktop 3D hero and GSAP motion (M5) | Slice 1 | planned |
 | 7 | Publish gate (M6) | Slice 1 | planned |
 | 8 | First real post and bio texts (M7) | Slice 1 | planned |
@@ -62,16 +62,16 @@ Every page carries a title, description, Open Graph and Twitter card; the export
 - [x] Test it: `/test metadata, sitemap and robots` (unit 75, three exports 20 each)
 Spec [0001](../specs/0001-jq-sports-blog-slice-1.md) · code in `lib/metadata.ts`, `lib/brand.ts`, `app/layout.tsx`, `app/sitemap.ts`, `app/robots.ts`, `app/og.png/`, `app/apple-touch-icon.png/`, `app/icon.svg`, `app/not-found.tsx`
 
-### 5. PostHog click counting (M4)
+### 5. PostHog click counting (M4) · done (live check waits for the key)
 Page views and an `outbound_click` event with `platform` and `post_slug`, in the browser only, with no personal data. With no key set, it does nothing.
 **Done when:** each account button sends one `outbound_click` with the right values when a key is set; with no key, nothing loads or sends.
 - [x] Design it (spec): `/architect PostHog click counting`
-- [ ] Build it: `/develop PostHog click counting`
-   - [ ] Key guarded provider with lazy `posthog-js` (AC-4, AC-10)
-   - [ ] `outbound_click` capture on every button, no personal data (AC-4, AC-8)
-- [ ] Verify it: `/check verify PostHog click counting`
-- [ ] Test it: `/test PostHog click counting`
-Spec [0001](../specs/0001-jq-sports-blog-slice-1.md)
+- [x] Build it: `/develop PostHog click counting`
+   - [x] Key guarded provider with lazy `posthog-js` (AC-4, AC-10)
+   - [x] `outbound_click` capture on every button, no personal data (AC-4, AC-8)
+- [x] Verify it: `/check verify PostHog click counting` (3 read only verifiers plus a re-check of the fixes; see the overnight log)
+- [x] Test it: `/test PostHog click counting` (unit 94 with a stand in client, three exports 24 each). The live event check (AC-4, AC-8 live part) needs the owner's key: M8.
+Spec [0001](../specs/0001-jq-sports-blog-slice-1.md) · code in `lib/analytics.ts`, `components/Analytics.tsx`, `app/layout.tsx`, `next.config.ts`
 
 ### 6. Desktop 3D hero and GSAP motion (M5)
 A turning team colour ball with a ring, built only from Three.js lessons 1 to 33, on desktop only; GSAP title and nav motion. Phones and reduced motion get the full flat page.

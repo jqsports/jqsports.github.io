@@ -1,13 +1,13 @@
 # Progress tracker
 
-**Now:** M1 to M3 are done and committed locally. M4 is next (overnight run, 2026-12-07).
+**Now:** M1 to M4 are done and committed locally. M5 is next (overnight run, 2026-12-07).
 
 | Milestone | Status |
 |---|---|
 | M1 Scaffold and static export | done (local commit) |
 | M2 Posts and links | done (local commit) |
 | M3 Metadata, sitemap, robots | done (local commit) |
-| M4 Analytics, no-op without a key | planned |
+| M4 Analytics, no-op without a key | done (local commit); the live event check waits for the owner's PostHog key |
 | M5 Desktop 3D hero and GSAP | planned |
 | M6 to M8 | blocked on the owner (repo and Pages, first real post, live verify and merge) |
 

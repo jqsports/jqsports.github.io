@@ -7,7 +7,7 @@
 1. **Blog address.** The default `SITE_URL` is `https://jqsports.github.io` (D6), but the `jqsports` organization does not exist yet and could be taken. *Safe choice used:* the export uses that default, and the Pages workflow refuses to deploy unless the repository variable `SITE_URL` is set, so a deploy can never ship an unconfirmed address. If you use the D6 fallback, set `SITE_URL` to `https://<your user>.github.io/jq-sports`; the build moves every page under that path (tested).
 2. **Brand colours.** Spec 0029 says "a team colour ball" but names no team or brand colour. *Safe choice used:* a dark background with one orange accent. To change them, edit `app/globals.css` and `lib/brand.ts` together (a test fails if they differ; `lib/brand.ts` draws the card image, the apple icon and the M5 3D hero), plus the three colours in `app/icon.svg` (also tested). Which colours should JQ Sports use?
 3. **Draft posts.** START-HERE asks for the sample post to carry `draft: true`. *Safe choice used:* a draft never reaches the real export (not listed, no page, not in the sitemap). Setting `SHOW_DRAFTS=1` includes it for a local preview only, with a "Draft" label and a `noindex` tag. Tonight's preview on 127.0.0.1:5180 is built that way so you can see the sample.
-4. **PostHog privacy settings.** *Safe choice used:* no cookies (memory persistence), no autocapture, no session recording or heat maps, Do Not Track respected, no identify. The cost: every full page load counts as a new anonymous visitor, so "unique visitors" runs high; the button click counts are exact. Do you want session replay or heat maps (the TanStack course switches them on), or keep them off? Also: which region is your PostHog project in (US or EU host), and can "discard client IP data" be turned on in the project?
+4. **PostHog privacy settings.** *Safe choice used:* no cookies (memory persistence), no autocapture, no session recording or heat maps, Do Not Track respected, no identify. The cost: every full page load counts as a new anonymous visitor, so "unique visitors" runs high; the button click counts are exact. M4 also switches off everything else PostHog can collect or load on its own (page leave, rage and dead clicks, errors, performance, surveys, tours, chat, experiments, outside scripts), and skips its feature flag call, so turning a feature on in the PostHog project settings does nothing until the code changes. Do you want session replay or heat maps (the TanStack course switches them on), or keep them off? Also: which region is your PostHog project in (US or EU host), and can "discard client IP data" be turned on in the project?
 5. **Site name and tagline.** *Safe choice used:* "JQ Sports" and "NBA and NFL highlights with the take behind the play", title pattern "<page> | JQ Sports". Change them in `lib/site.ts`.
 6. **Home page clicks.** A button click on the home page has no post, so `post_slug` is sent as `home`. Fine?
 7. **Sample post.** No `@jqsportsent` video id is in the vault (the Muse notes list counts only), so the draft sample uses the fake id `PLACEHOLDER` and makes no sports claims. M7 needs your pick of a real video and your words.
@@ -125,3 +125,40 @@
 **Not done or limits**
 - Under the D6 fallback (a project path), `robots.txt` is not at the domain root, so the sitemap must be submitted in Search Console by hand (spec note).
 - The live card previews need the deployed site (M6 or later).
+
+### 03:25 M4 done: PostHog click counting (local commit)
+**What was built**
+- `posthog-js` 1.457.12.
+- `lib/analytics.ts`, pure and unit tested:
+  - `startAnalytics()` is the key gate. With no `NEXT_PUBLIC_POSTHOG_KEY` it returns at once: `posthog-js` is never imported, no listener is added, nothing is sent (AC-10). With a key it loads `posthog-js` once, starts it, and counts clicks.
+  - `captureOutboundClick()` sends exactly `outbound_click { platform, post_slug }`, and only for `youtube`, `facebook` or `x` and a plain slug.
+  - One delegated listener catches left, keyboard, modifier and middle clicks on any `a[data-platform][data-post-slug]`. Clicks made while PostHog loads wait in a short queue.
+- `components/Analytics.tsx`, in the layout, only hands the build's key and host, `document` and `() => import("posthog-js")` to `startAnalytics()`.
+- Turbopack puts `posthog-js` in its own lazy chunk of about 390 KB that no page names.
+- `next.config.ts`, when a key is set: it refuses a bad `NEXT_PUBLIC_POSTHOG_HOST` and warns when none is set (then uses `https://us.i.posthog.com`). It never prints the key.
+- PostHog settings are the spec's six, plus everything else switched off (see owner question 4).
+- No key was used or invented. The key set path is tested only with a stand in client.
+
+**Verify** (three read only verifiers, then a second pass on the fixes). Fixed:
+- **Medium:** ad click ids (`fbclid` from Facebook links, `gclid` and others) would have reached PostHog in page URLs and campaign properties. The fix:
+  - `mask_personal_data_properties: true` masks them in page URLs.
+  - `save_campaign_params: false` stops the per event campaign properties.
+- **Medium (second pass):** PostHog does not mask referrers, so a landing address with `?fbclid=` could travel on as the next page's referrer. Fixed two ways:
+  - every page now sends `<meta name="referrer" content="strict-origin">` (origin only);
+  - a `before_send` step cuts every referrer property to origin and path.
+- **Low:** the landing page view was lost if the reader moved to another page before the lazy chunk arrived. It is now sent once, with origin and path only.
+- **Low:** the key gate test could pass with the gate removed. The gate now lives in `startAnalytics()` and is tested by behaviour; a mutation run confirms the test fails without it.
+- **Low:** stopping while loading (React runs effects twice in development) could still start PostHog. It now cancels.
+- **Low:** the options test now pins the whole settings object. The source scan now also covers root files, bracket and destructured `identify`, `$set` and `bootstrap`.
+- **Rejected:** reserving the slug `home`. The spec fixes `home` as the home page value, and events still differ by `$pathname`.
+
+**Tests**
+- Lint: 0.
+- Typecheck: pass.
+- `npm test`: unit 96/96; bad content build 1/1; production, base path fixture and drafts exports 25/25 each.
+- Mutation runs: a static `posthog-js` import fails the first load checks; a missing key gate fails two unit tests; a missing cancel fails one.
+
+**Not done or limits**
+- The live check (AC-4 events seen in the owner's project, AC-8 key through the env agent) waits for the owner's key and region (M8).
+- Known limit: a recovered landing page view takes the title of the page the reader moved to, and PostHog's next page view reports a near zero duration for it. The counts are right.
+- Each full page load is a new anonymous visitor (memory persistence, no cookies), as logged in question 4.

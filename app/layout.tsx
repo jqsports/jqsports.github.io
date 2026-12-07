@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@/components/Analytics";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { pageMetadata } from "@/lib/metadata";
@@ -12,6 +13,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(`${SITE_URL}/`),
   title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
   description: SITE_TAGLINE,
+  // Referrers carry the origin only, never a path or query (so an ad click id in the address
+  // never travels on, to PostHog or anyone). The YouTube embed still gets the origin it needs.
+  referrer: "strict-origin",
   openGraph: defaults.openGraph,
   twitter: defaults.twitter,
   // Set here (with the base path) because metadata icons are not resolved against metadataBase.
@@ -34,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        <Analytics />
       </body>
     </html>
   );

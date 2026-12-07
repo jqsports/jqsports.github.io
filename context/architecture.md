@@ -4,7 +4,7 @@ This is a static site. It has no backend, no database and no forms. Every page i
 
 | Path | Owns |
 |---|---|
-| `next.config.ts` | `output: 'export'`, `trailingSlash`, `basePath` from `SITE_URL`, unoptimized images, Tailwind loader rule; `EXPORT_DIR` moves the export (tests only) |
+| `next.config.ts` | `output: 'export'`, `trailingSlash`, `basePath` from `SITE_URL`, unoptimized images, Tailwind loader rule; `EXPORT_DIR` moves the export (tests only); with a PostHog key it refuses a bad `NEXT_PUBLIC_POSTHOG_HOST` and warns when the host is unset (never prints the key) |
 | `lib/site-url.ts` | pure helpers: `resolveSiteUrl`, `basePathFromSiteUrl`, `absoluteUrl` (no Next imports, unit tested) |
 | `lib/site-url.ts` (also) | `prefixBase()`, the pure base path join behind `withBase()` |
 | `lib/site.ts` | site name and tagline (the tagline is also every page description but posts), `SITE_URL`, `BASE_PATH`, `siteUrl()`, `withBase()` |
@@ -14,7 +14,8 @@ This is a static site. It has no backend, no database and no forms. Every page i
 | `lib/posts.ts` | reads, checks and renders `content/posts/*.md` (AC-12, drafts per AC-9); YAML only; `POSTS_DIR` for test fixtures |
 | `lib/dates.ts`, `lib/youtube.ts` | calendar dates without `Date`; embed, watch and thumbnail addresses from a checked id |
 | `lib/content.ts` | what pages read: `accountButtons()`, `visiblePosts()`, `postParams()` (with the `coming-soon` fallback) |
-| `lib/analytics.ts` (M4) | the pure `outbound_click` capture and the no key guard |
+| `lib/analytics.ts` | PostHog, pure and browser free: `startAnalytics()` (the key gate: no key means posthog-js never loads, AC-10; else load once, init, the missed landing page view, clicks), `analyticsConfig()`, `resolvePosthogHost()`, `posthogOptions()`, `captureOutboundClick()` (only `youtube`, `facebook`, `x` and a plain slug), `startOutboundClicks()` (one delegated click listener, a short queue while PostHog loads) |
+| `components/Analytics.tsx` | the client provider in the layout: one effect that hands the build's key and host, `document` and `() => import("posthog-js")` to `startAnalytics()` |
 | `app/layout.tsx` | root metadata (`metadataBase`, title template, card defaults, icon links with the base path), system fonts, skip link, header and footer |
 | `app/page.tsx` | home: hero and post list |
 | `app/posts/[slug]/page.tsx` | one post: video embed, body, buttons; `generateStaticParams`, `dynamicParams = false` |
@@ -26,7 +27,7 @@ This is a static site. It has no backend, no database and no forms. Every page i
 | `components/hero3d/` (M5) | the client gate and the lazily imported Three.js scene |
 | `content/` | `posts/*.md` and `links.json`, the only content sources |
 | `tests/unit/` | `node --test` on the `lib/` modules |
-| `tests/export/` | checks on the built export (pages, base path, no keys, metadata, sitemap, robots, icons), judged against the same `SITE_URL`, `POSTS_DIR` and drafts setting that built it |
+| `tests/export/` | checks on the built export (pages, base path, no keys, metadata, sitemap, robots, icons, `posthog-js` never in a first load script), judged against the same `SITE_URL`, `POSTS_DIR` and drafts setting that built it |
 | `tests/build/` | a real `next build` over `tests/fixtures/bad-posts` that must fail and name the file (AC-12) |
 | `tests/fixtures/posts/` | fake posts (a same day tie, a root link and image, a hidden draft) for the base path build |
 | `.github/workflows/pages.yml` | CI and deploy on push to `main`; written, **never run** until the owner sets up the repo |

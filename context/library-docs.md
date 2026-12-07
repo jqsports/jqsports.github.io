@@ -11,8 +11,11 @@ Course chapters are in `/srv/vault/Agent OS Live/library/`. Build from them in y
 - **Tailwind CSS 4**: CSS first config with `@theme inline` in `app/globals.css`. Course: `tailwind-css-v4-crash-course/01-03`, `01-05`, `01-06`, `01-07`.
 - **gray-matter** (M2): reads front matter. Pass the js-yaml `JSON_SCHEMA` engine, so `date: 2026-12-07` stays text and never becomes a `Date`.
 - **markdown-it** (M2): renders post bodies with `html: false`, `linkify: false` and `typographer: false`. Raw HTML in a post is escaped.
-- **posthog-js** (M4): imported with dynamic `import()` only when a key exists.
-  - Options: `capture_pageview: 'history_change'`, `autocapture: false`, `disable_session_recording: true`, `persistence: 'memory'`, `person_profiles: 'identified_only'`, `respect_dnt: true`.
+- **posthog-js** 1.457.12 (M4): imported with dynamic `import()` only when a key exists. Turbopack puts it in its own lazy chunk (about 390 KB) that no page names; a test keeps it out of every first load script.
+  - Options (spec): `capture_pageview: 'history_change'`, `autocapture: false`, `disable_session_recording: true`, `persistence: 'memory'`, `person_profiles: 'identified_only'`, `respect_dnt: true`.
+  - Also off, so PostHog counts only page views and `outbound_click` and loads no outside script: `capture_pageleave`, `rageclick`, `capture_dead_clicks`, `capture_exceptions`, `capture_performance`, `enable_heatmaps`, surveys, product tours, conversations, web experiments, `disable_external_dependency_loading`, `advanced_disable_flags` (no `/flags` request, so project settings cannot switch features on remotely).
+  - Personal data: `mask_personal_data_properties: true` masks ad click ids (`fbclid`, `gclid` and friends) in page URLs (default is off) but NOT in referrers, so `before_send: trimReferrers` cuts every referrer property to origin and path, and the layout sets `referrer: "strict-origin"`. `save_campaign_params: false` stops per event campaign properties (session entry `utm_*` still go). A landing page view that PostHog missed (the reader moved on before the lazy chunk loaded) is sent by `startAnalytics()` with origin and path only.
+  - Option names and defaults: `node_modules/@posthog/types/dist/posthog-config.d.ts`. The package does not export its config type, so the provider leaves `posthog.init` to check `posthogOptions()`.
   - Course: `tanstack-pro-course/07-05-tanstack-build-posthog.md` (the event idea, not the TanStack wiring).
 - **three** (M5): vanilla only, no React Three Fiber. Lessons 1 to 33 of `vanilla-three-js-course/`:
   - setup and structure: `02-02`, `02-03`, `02-04`

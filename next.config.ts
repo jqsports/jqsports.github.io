@@ -1,10 +1,20 @@
 import type { NextConfig } from "next";
+import { DEFAULT_POSTHOG_HOST, resolvePosthogHost } from "./lib/analytics";
 import { basePathFromSiteUrl, resolveSiteUrl } from "./lib/site-url";
 
 // Static export for GitHub Pages (spec 0001, D2). SITE_URL sets the base path
 // and every absolute address (AC-11); unset means https://jqsports.github.io.
 const siteUrl = resolveSiteUrl(process.env.SITE_URL);
 const basePath = basePathFromSiteUrl(siteUrl);
+
+// PostHog (M4). Keys by name only; this never prints a key value. With no key, analytics is off (AC-10).
+if ((process.env.NEXT_PUBLIC_POSTHOG_KEY ?? "").trim() !== "") {
+  const host = resolvePosthogHost(process.env.NEXT_PUBLIC_POSTHOG_HOST);
+  if ("error" in host) throw new Error(host.error);
+  if ((process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "").trim() === "") {
+    console.warn(`NEXT_PUBLIC_POSTHOG_HOST is not set; using ${DEFAULT_POSTHOG_HOST}. Confirm the project's region.`);
+  }
+}
 
 const nextConfig: NextConfig = {
   output: "export",
