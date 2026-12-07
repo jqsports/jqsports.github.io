@@ -1,0 +1,52 @@
+{
+  "name": "jq-sports-blog",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "JQ Sports blog: the home base of the JQ Sports growth flywheel (spec 0029, slice 1).",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 5181",
+    "build": "next build",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint",
+    "test:unit": "node --test \"tests/unit/**/*.test.ts\"",
+    "test:export": "node --test \"tests/export/**/*.test.ts\"",
+    "build:basepath": "EXPORT_DIR=out-basepath SITE_URL=https://example.github.io/jq-sports POSTS_DIR=tests/fixtures/posts next build",
+    "test:basepath": "EXPORT_DIR=out-basepath SITE_URL=https://example.github.io/jq-sports POSTS_DIR=tests/fixtures/posts node --test \"tests/export/**/*.test.ts\"",
+    "test:badcontent": "node --test \"tests/build/**/*.test.ts\"",
+    "build:drafts": "EXPORT_DIR=out-drafts SHOW_DRAFTS=1 next build",
+    "test:drafts": "EXPORT_DIR=out-drafts EXPECT_DRAFTS=1 node --test \"tests/export/**/*.test.ts\"",
+    "preview": "serve out -l tcp://127.0.0.1:5180",
+    "preview:drafts": "serve out-drafts -l tcp://127.0.0.1:5180",
+    "test": "npm run test:unit && npm run test:badcontent && npm run build && npm run test:export && npm run build:basepath && npm run test:basepath && npm run build:drafts && npm run test:drafts"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "gray-matter": "^4.0.3",
+    "gsap": "^3.15.1",
+    "js-yaml": "^4.3.3",
+    "markdown-it": "^15.0.3",
+    "next": "16.5.0",
+    "posthog-js": "^1.457.12",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/js-yaml": "^4.0.9",
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.187.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "serve": "^14.2.8",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}
