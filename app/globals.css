@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+/* Brand tokens (spec 0001, "Site identity"). Dark first; one accent.
+   The M5 3D hero will read the same colours from lib/brand.ts (M5). Owner question 2 in docs/overnight-log.md. */
+:root {
+  --background: #0b0f17;
+  --surface: #141a26;
+  --foreground: #f2f4f8;
+  --muted: #a7b0c0;
+  --accent: #ff6b1a;
+  --accent-soft: #ffb37d;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  /* System fonts only: no Google Fonts download at build, no font request at run time. */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}

@@ -1,0 +1,31 @@
+# Library docs
+
+Course chapters are in `/srv/vault/Agent OS Live/library/`. Build from them in your own words (R14). Never copy an instructor's source.
+
+- **Next.js 16.5** (App Router, Turbopack). The bundled docs in `node_modules/next/dist/docs/` win over memory. Static export guide: `app/guides/static-exports.md`.
+  - `output: 'export'` cannot be combined with `cacheComponents` or `partialPrefetching`.
+  - Metadata routes need `force-static`.
+  - `params` is a Promise.
+  - Course: `the-ultimate-next-js-course/04-08-seo-metadata.md`, `05-07-assets-and-metadata.md`, `07-03-different-rendering-strategies.md`, `35-02` and `35-03` (SEO and metadata). Also `build-an-amazing-modern-portfolio-with-next-js-and-framer-motion/01-02-project-setup-spotlight.md` and `01-12-deployment-spotlight.md`.
+- **Tailwind CSS 4**: CSS first config with `@theme inline` in `app/globals.css`. Course: `tailwind-css-v4-crash-course/01-03`, `01-05`, `01-06`, `01-07`.
+- **gray-matter** (M2): reads front matter. Pass the js-yaml `JSON_SCHEMA` engine, so `date: 2026-12-07` stays text and never becomes a `Date`.
+- **markdown-it** (M2): renders post bodies with `html: false`, `linkify: false` and `typographer: false`. Raw HTML in a post is escaped.
+- **posthog-js** (M4): imported with dynamic `import()` only when a key exists.
+  - Options: `capture_pageview: 'history_change'`, `autocapture: false`, `disable_session_recording: true`, `persistence: 'memory'`, `person_profiles: 'identified_only'`, `respect_dnt: true`.
+  - Course: `tanstack-pro-course/07-05-tanstack-build-posthog.md` (the event idea, not the TanStack wiring).
+- **three** (M5): vanilla only, no React Three Fiber. Lessons 1 to 33 of `vanilla-three-js-course/`:
+  - setup and structure: `02-02`, `02-03`, `02-04`
+  - rotation: `03-03`
+  - `SphereGeometry`: `04-04`
+  - `TorusGeometry`: `04-05`
+  - `AmbientLight`: `06-02`
+  - `SpotLight`: `06-05`
+  - `MeshLambertMaterial`: seen in passing in `05-07`; spec 0029 picks it
+  - Left out: the 07-xx materials, textures, models, shadows, and lil-gui in production.
+- **gsap** and **@gsap/react** (M5): `useGSAP`, `ScrollTrigger`, `gsap.matchMedia`. Course: `build-and-deploy-an-awwwards-winning-website-with-react-js-and-gsap/01-04-hero-section.md`, `01-06-animated-title.md`, `01-07-create-navbar.md`. Article: `jsm-learning-path-articles/08-01` and `08-02`.
+- **GitHub Pages actions** (workflow only, not run): `actions/configure-pages`, `actions/upload-pages-artifact`, `actions/deploy-pages`.
+
+**Ports:**
+- Dev: `127.0.0.1:5181`.
+- Export preview: `127.0.0.1:5180`.
+- Do not use 5173, which is taken.

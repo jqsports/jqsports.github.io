@@ -1,0 +1,66 @@
+# Build, test and deploy the static export to GitHub Pages (spec 0001, AC-1, AC-6, AC-8).
+# Pull requests only build and test. A push to main (a merge the owner approved) deploys.
+# Written 2026-12-07 and NOT run yet: the repo does not exist until the owner's M6 step.
+# Owner setup (M6): Settings > Pages > Source: GitHub Actions; repository variables SITE_URL and
+# NEXT_PUBLIC_POSTHOG_HOST; secret NEXT_PUBLIC_POSTHOG_KEY set through the env agent (key names only here).
+name: Pages
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      SITE_URL: ${{ vars.SITE_URL }}
+      NEXT_PUBLIC_POSTHOG_HOST: ${{ vars.NEXT_PUBLIC_POSTHOG_HOST }}
+      NEXT_PUBLIC_POSTHOG_KEY: ${{ secrets.NEXT_PUBLIC_POSTHOG_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Refuse to deploy an unconfirmed address
+        if: github.event_name == 'push'
+        run: |
+          if [ -z "$SITE_URL" ]; then
+            echo "::error::Set the repository variable SITE_URL (the blog address) before deploying. See docs/overnight-log.md question 1."
+            exit 1
+          fi
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      # Unit tests, the production export in out/, its checks, and a second base path
+      # build into out-basepath/ (AC-11). out/ is the export that ships.
+      - run: npm test
+      - name: Upload the export
+        if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: out
+
+  deploy:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
