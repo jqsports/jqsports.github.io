@@ -4,7 +4,14 @@ These are the blocks already built, so later work can reuse them instead of rebu
 
 | Block | File | Notes |
 |---|---|---|
-| Root layout | `app/layout.tsx` | metadata base and title template, system fonts, body tokens |
-| Home placeholder | `app/page.tsx` | M1 only: site name, tagline, empty state text "First highlights coming soon." |
+| Root layout | `app/layout.tsx` | metadata base and title template; skip link to `#main`; header, one `<main id="main">`, footer |
+| Site header | `components/SiteHeader.tsx` | sticky, `data-site-header` (the M5 hide on scroll hook); "JQ Sports" home link and a "Highlights" link to `/#posts` |
+| Site footer | `components/SiteFooter.tsx` | site name and tagline |
+| Account buttons | `components/AccountButtons.tsx` | from `links.json` through `accountButtons()`; YouTube filled, the others outlined; `data-platform` and `data-post-slug` for the M4 click event; sr-only "(opens in a new tab)" |
+| Home | `app/page.tsx` | hero (`data-hero`: kicker, h1, tagline, buttons with post slug `home`), then `#posts` list or the empty state "First highlights coming soon." |
+| Post card | `components/PostCard.tsx` | league, date, Draft label, title link stretched over the card, description; accent border on keyboard focus |
+| League and Draft tags | `components/Tags.tsx` | `other` shows as "Sports" |
+| YouTube embed | `components/YouTubeEmbed.tsx` | 16:9 lazy `youtube-nocookie` iframe with a title, plus a "Watch on YouTube" link |
+| Post page | `app/posts/[slug]/page.tsx` | header, embed, `.post-body` (styles in `app/globals.css`), tags, "More from JQ Sports" buttons; `ComingSoon` when no post is visible |
 
-Helpers: `withBase(path)` and `siteUrl(path)` in `lib/site.ts`.
+Helpers: `withBase(path)` and `siteUrl(path)` in `lib/site.ts`; `formatDate()` in `lib/dates.ts`; YouTube addresses in `lib/youtube.ts`.

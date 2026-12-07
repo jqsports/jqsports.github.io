@@ -33,5 +33,5 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "out", "out-basepath", "out-drafts"]
+  "exclude": ["node_modules", "out", "out-basepath", "out-drafts", "out-badcontent"]
 }

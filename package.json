@@ -14,18 +14,27 @@
     "lint": "eslint",
     "test:unit": "node --test \"tests/unit/**/*.test.ts\"",
     "test:export": "node --test \"tests/export/**/*.test.ts\"",
-    "build:basepath": "EXPORT_DIR=out-basepath SITE_URL=https://example.github.io/jq-sports next build",
-    "test:basepath": "EXPORT_DIR=out-basepath SITE_URL=https://example.github.io/jq-sports node --test tests/export/basepath.test.ts tests/export/site.test.ts",
+    "build:basepath": "EXPORT_DIR=out-basepath SITE_URL=https://example.github.io/jq-sports POSTS_DIR=tests/fixtures/posts next build",
+    "test:basepath": "EXPORT_DIR=out-basepath SITE_URL=https://example.github.io/jq-sports POSTS_DIR=tests/fixtures/posts node --test \"tests/export/**/*.test.ts\"",
+    "test:badcontent": "node --test \"tests/build/**/*.test.ts\"",
+    "build:drafts": "EXPORT_DIR=out-drafts SHOW_DRAFTS=1 next build",
+    "test:drafts": "EXPORT_DIR=out-drafts EXPECT_DRAFTS=1 node --test \"tests/export/**/*.test.ts\"",
     "preview": "serve out -l tcp://127.0.0.1:5180",
-    "test": "npm run test:unit && npm run build && npm run test:export && npm run build:basepath && npm run test:basepath"
+    "preview:drafts": "serve out-drafts -l tcp://127.0.0.1:5180",
+    "test": "npm run test:unit && npm run test:badcontent && npm run build && npm run test:export && npm run build:basepath && npm run test:basepath && npm run build:drafts && npm run test:drafts"
   },
   "dependencies": {
+    "gray-matter": "^4.0.3",
+    "js-yaml": "^4.3.3",
+    "markdown-it": "^15.0.3",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/js-yaml": "^4.0.9",
+    "@types/markdown-it": "^14.2.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

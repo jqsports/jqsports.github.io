@@ -51,3 +51,46 @@
 **Not done**
 - The five unused scaffold SVGs in `public/` are left uncommitted. Deleting files is not allowed tonight, so the owner can delete them.
 - No remote, no push, no workflow run (hard limits).
+
+### 02:48 M2 done: posts, account links and pages (local commit)
+**What was built**
+- `content/links.json` in D4 order (YouTube, blog marker, Facebook, X) with the owner's exact addresses. `lib/links.ts` stops the build on any other address, label, entry or order.
+- `lib/posts.ts`:
+  - gray-matter with js-yaml JSON_SCHEMA, so dates stay text.
+  - Every AC-12 rule; every problem is collected and thrown once, naming the file.
+  - One draft filter.
+  - markdown-it with raw HTML off: body h1 becomes h2, outside links open a new tab, root links get the base path.
+- The home page: hero with buttons, list newest first, empty state.
+- `/posts/<slug>/`: title, date written as given ("December 7, 2026", no timezone shift), league, 16:9 lazy `youtube-nocookie` embed with a "Watch on YouTube" link, body, tags, buttons.
+- A sticky header, a footer, and a skip link.
+- The draft sample post `content/posts/2026-12-07-sample-draft-layout-check.md`: fake id `PLACEHOLDER`, no sports claims.
+
+**Build mechanic, not an owner decision:** Next 16.5 static export refuses a `/posts/[slug]` route with no pages, and tonight's production build has no published post (only the draft). So when nothing is visible, the build makes one page at `/posts/coming-soon/` with `noindex` and the empty state plus buttons. The slug `coming-soon` is reserved, and the page disappears once a real post exists. M3's sitemap leaves it out.
+
+**Verify** (three read only verifiers: pages and links; content checks and drafts; security, accessibility and docs). Fixed:
+- **Medium, security:** gray-matter runs `---js` front matter through `eval()` during the build, which would include CI on pull requests. Now a fence must be exactly `---`, and the JS, JSON and other engines are replaced with ones that refuse. A unit test proves a `---js` file is refused and its code never runs.
+- **Medium:** the post card link had its focus outline removed. The outline is back, and the card border turns accent on keyboard focus.
+- **Medium:** long URLs, titles or tags could scroll sideways at 375 px. Now `overflow-wrap: anywhere` on post text, `break-words` on titles and descriptions, `break-all` on tags.
+- **Low, fixed:**
+  - `//host` links get `target` and `rel`.
+  - `coming-soon` is reserved.
+  - An empty `draft:` line stops the build instead of publishing.
+  - A duplicate slug is reported even when the other file has errors.
+  - The word count reads markdown-it tokens: indented or unclosed code is left out, and "back-to-back" counts as one word.
+  - A YAML number in a text field says "put it in quotes".
+  - Button labels are checked exactly.
+- **Tests strengthened:**
+  - A real `next build` over a bad fixture must fail and name the file and each problem.
+  - The base path build now runs over `tests/fixtures/posts`, so list order with a same day tie, card links under `/jq-sports/`, body links and a hidden draft are all checked.
+  - Draft leaks are scanned in every text file.
+  - Each button's visible label, the iframe title, the watch link's `rel`, the visible date, body words, league and tags are all checked.
+
+**Tests**
+- Lint: 0.
+- Typecheck: pass.
+- `npm test`: unit 70/70; bad content build 1/1; production export 14/14 (empty state and coming-soon page); base path fixture export 14/14; drafts export 14/14.
+- Mutation: judging the drafts export as production fails 3 tests, as it should.
+
+**Not done or limits**
+- There is no browser on this machine, so 375 px and 1280 px were checked by markup review, not screenshots.
+- The real first post waits for the owner (M7).

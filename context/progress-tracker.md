@@ -1,11 +1,11 @@
 # Progress tracker
 
-**Now:** M1 is done and committed locally. M2 is next (overnight run, 2026-12-07).
+**Now:** M1 and M2 are done and committed locally. M3 is next (overnight run, 2026-12-07).
 
 | Milestone | Status |
 |---|---|
 | M1 Scaffold and static export | done (local commit) |
-| M2 Posts and links | planned |
+| M2 Posts and links | done (local commit) |
 | M3 Metadata, sitemap, robots | planned |
 | M4 Analytics, no-op without a key | planned |
 | M5 Desktop 3D hero and GSAP | planned |

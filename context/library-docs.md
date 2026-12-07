@@ -23,7 +23,8 @@ Course chapters are in `/srv/vault/Agent OS Live/library/`. Build from them in y
   - `MeshLambertMaterial`: seen in passing in `05-07`; spec 0029 picks it
   - Left out: the 07-xx materials, textures, models, shadows, and lil-gui in production.
 - **gsap** and **@gsap/react** (M5): `useGSAP`, `ScrollTrigger`, `gsap.matchMedia`. Course: `build-and-deploy-an-awwwards-winning-website-with-react-js-and-gsap/01-04-hero-section.md`, `01-06-animated-title.md`, `01-07-create-navbar.md`. Article: `jsm-learning-path-articles/08-01` and `08-02`.
-- **GitHub Pages actions** (workflow only, not run): `actions/configure-pages`, `actions/upload-pages-artifact`, `actions/deploy-pages`.
+- **GitHub Pages actions** (workflow only, not run): `actions/checkout@v5`, `actions/setup-node@v5`, `actions/upload-pages-artifact@v4`, `actions/deploy-pages@v4`. Not `actions/configure-pages`: it would fight the `SITE_URL` base path (spec 0001).
+- **gray-matter safety:** it can also parse `---js` (through `eval`) and `---json` front matter. `lib/posts.ts` refuses any fence other than exactly `---` and replaces those engines. Keep it that way.
 
 **Ports:**
 - Dev: `127.0.0.1:5181`.

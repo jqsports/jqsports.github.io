@@ -13,7 +13,7 @@ _These are recommendations to keep your build orderly, not requirements. Spec 00
 |---|---------|-------|--------|
 | 1 | Stack, scaffold and static export (M1) | Foundation | done |
 | 2 | Context files and coding standards (M1) | Foundation | done |
-| 3 | Posts, account links and pages (M2) | Slice 1 | planned |
+| 3 | Posts, account links and pages (M2) | Slice 1 | done |
 | 4 | Metadata, sitemap and robots (M3) | Slice 1 | planned |
 | 5 | PostHog click counting (M4) | Slice 1 | planned |
 | 6 | Desktop 3D hero and GSAP motion (M5) | Slice 1 | planned |
@@ -42,17 +42,17 @@ Code in `AGENTS.md`, `CLAUDE.md`, `context/`
 
 ## Slice 1: the blog hub
 
-### 3. Posts, account links and pages (M2)
+### 3. Posts, account links and pages (M2) · done
 Markdown post files, one `content/links.json` in D4 order, the post list, each post page with its YouTube video, and the account buttons.
 **Done when:** `/` lists posts newest first; each `/posts/<slug>/` shows title, date, the video, the words and the buttons in D4 order; a post without `youtubeId` or 80 words fails the build.
 - [x] Design it (spec): `/architect posts, account links and pages`
-- [ ] Build it: `/develop posts, account links and pages`
-   - [ ] Links file and its check (AC-2, AC-13)
-   - [ ] Post files: parse, validate, drafts (AC-2, AC-9, AC-12)
-   - [ ] Post list, post page, embed, buttons, styling (AC-2, AC-13)
-- [ ] Verify it: `/check verify posts, account links and pages`
-- [ ] Test it: `/test posts, account links and pages`
-Spec [0001](../specs/0001-jq-sports-blog-slice-1.md)
+- [x] Build it: `/develop posts, account links and pages`
+   - [x] Links file and its check (AC-2, AC-13)
+   - [x] Post files: parse, validate, drafts (AC-2, AC-9, AC-12)
+   - [x] Post list, post page, embed, buttons, styling (AC-2, AC-13)
+- [x] Verify it: `/check verify posts, account links and pages` (3 read only verifiers; findings fixed, see the overnight log)
+- [x] Test it: `/test posts, account links and pages` (unit 70, bad content build 1, three exports 14 each; mutation checked)
+Spec [0001](../specs/0001-jq-sports-blog-slice-1.md) · code in `content/`, `lib/links.ts`, `lib/posts.ts`, `lib/content.ts`, `components/`, `app/page.tsx`, `app/posts/`
 
 ### 4. Metadata, sitemap and robots (M3)
 Every page carries a title, description, Open Graph and Twitter card; the export has a sitemap and a robots file.

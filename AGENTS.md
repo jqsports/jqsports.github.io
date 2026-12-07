@@ -25,7 +25,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - **Language / Runtime**: TypeScript 5.9, Node 24 (`.nvmrc`), npm 11
 - **Framework**: Next.js 16.5 App Router with Turbopack, React 19.3, static export (`output: 'export'`, `trailingSlash: true`)
 - **Styling**: Tailwind CSS 4 (tokens in `app/globals.css`, see `context/ui-tokens.md`), system fonts only
-- **Key dependencies** (each added by the milestone that needs it): `gray-matter` and `markdown-it` (M2 posts), `posthog-js` (M4, browser only, loaded only when a key exists), `three` (M5, vanilla, lazy), `gsap` and `@gsap/react` (M5)
+- **Key dependencies** (each added by the milestone that needs it): `gray-matter`, `js-yaml` (its JSON schema engine) and `markdown-it` (M2 posts), `posthog-js` (M4, browser only, loaded only when a key exists), `three` (M5, vanilla, lazy), `gsap` and `@gsap/react` (M5)
 - **Tests**: Node's built in test runner (`node --test`) on `.ts` files with type stripping; no test framework
 - **Host (later, owner gated)**: GitHub Pages through `.github/workflows/pages.yml`. The workflow is written but has never run.
 
@@ -42,11 +42,15 @@ npm run build           # static export into out/
 npm run lint            # eslint
 npm run typecheck       # next typegen (route types), then tsc --noEmit
 npm run test:unit       # unit tests in tests/unit/
-npm test                # unit tests, build, export checks, then a base path build and its checks
+npm test                # unit tests; a bad content build that must fail; the production export and its checks;
+                        # a base path build over tests/fixtures/posts; a SHOW_DRAFTS=1 build; checks on each
 npm run preview         # serve out/ on http://127.0.0.1:5180 (pinned `serve`; 5173 is taken)
+npm run preview:drafts  # serve the SHOW_DRAFTS=1 export (out-drafts/) on the same port
 ```
 
-`SITE_URL` (for example `https://example.github.io/jq-sports`) sets the base path and every absolute URL. With none set the site uses `https://jqsports.github.io` (a placeholder until the owner picks the address). `SHOW_DRAFTS=1` shows draft posts locally.
+`SITE_URL` (for example `https://example.github.io/jq-sports`) sets the base path and every absolute URL. With none set the site uses `https://jqsports.github.io` (a placeholder until the owner picks the address). `SHOW_DRAFTS=1` shows draft posts locally. `POSTS_DIR` points a build at a test fixture folder (tests only; never in the Pages workflow).
+
+Posts are `content/posts/<date>-<slug>.md` with YAML front matter that opens with a line of exactly `---` (other gray-matter languages are refused, so a post can never run code at build). The slug `coming-soon` is reserved: when no post is visible, the build makes one noindex page there, because Next 16.5's static export needs at least one page for `/posts/[slug]`.
 
 ## Specs
 
