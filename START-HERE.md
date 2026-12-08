@@ -12,7 +12,7 @@ The design map was approved by the owner on 2026-12-07 ("Approve, build tonight"
 
 Build slice 1 milestones **M1 to M5** here, privately:
 - M1: the 9 context files and the nine skills' files (`AGENTS.md`, thin `CLAUDE.md`, `context/`, `docs/scope/`, `docs/specs/`), `/scope` and `/architect` from spec 0029 and Ghost AI's spec, then `create-next-app` (TypeScript, Tailwind, App Router), `output: export`, `basePath` ready for `SITE_URL`, a GitHub Pages workflow file written but NOT run.
-- M2: Markdown posts in `content/posts/`, `content/links.json` in D4 order (YouTube `@jqsportsent` first, then the blog, Facebook, X `@jqsortsfinals`), post list and post pages, YouTube embed, buttons. One sample post marked `draft: true` from a real `@jqsportsent` video id only if you can find one in the vault Muse notes; otherwise a clearly fake placeholder id, never invented facts.
+- M2: Markdown posts in `content/posts/`, `content/links.json` in D4 order (YouTube `@jqsportsent` first, then the blog, Facebook, X `@jqsportsfinals`), post list and post pages, YouTube embed, buttons. One sample post marked `draft: true` from a real `@jqsportsent` video id only if you can find one in the vault Muse notes; otherwise a clearly fake placeholder id, never invented facts.
 - M3: metadata, Open Graph and Twitter cards, sitemap, robots.
 - M4: PostHog in the browser with `outbound_click { platform, post_slug }`; read `NEXT_PUBLIC_POSTHOG_KEY` and `NEXT_PUBLIC_POSTHOG_HOST` from the environment; with no key set, analytics is a no-op (no key exists yet; do not ask for one, do not invent one).
 - M5: desktop 3D hero (vanilla Three.js, only lessons 1 to 33: sphere, torus ring, ambient and spot light, Lambert material; lazy `import()` on desktop wider than 1024 px without reduced motion; pixel ratio cap 2; pause when hidden; full flat fallback) and GSAP (animated title, hide on scroll nav; reduced motion turns them off).
@@ -30,5 +30,5 @@ Append to `docs/overnight-log.md` after each milestone: time (Central), what was
 ## Account links (owner, 2026-12-07 ~02:15 Central)
 
 - Facebook page: "jq sports" has no username; its address is `https://www.facebook.com/profile.php?id=61595047721213` (found on the owner's signed in Pages list, 2026-12-08; `facebook.com/jqsports` does not open it).
-- YouTube: `https://www.youtube.com/@jqsportsent`. X: `https://x.com/jqsortsfinals` (spelling confirmed by the owner 2026-11-13).
+- YouTube: `https://www.youtube.com/@jqsportsent`. X: `https://x.com/jqsportsfinals` (spelling confirmed by the owner 2026-11-13).
 - No other x.com or facebook.com address found in the vault belongs to the owner; do not use them.

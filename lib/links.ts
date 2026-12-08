@@ -24,7 +24,7 @@ export const SITE_URL_MARKER = "SITE_URL";
 export const OWNER_URLS: Readonly<Record<ButtonPlatform, string>> = {
   youtube: "https://www.youtube.com/@jqsportsent",
   facebook: "https://www.facebook.com/profile.php?id=61595047721213",
-  x: "https://x.com/jqsortsfinals",
+  x: "https://x.com/jqsportsfinals",
 };
 
 /** The button labels AC-2 names, and the blog entry's label from the D4 table. */
