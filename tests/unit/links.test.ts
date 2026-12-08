@@ -38,7 +38,7 @@ describe("content/links.json (AC-13, D4)", () => {
 
 describe("parseLinks refuses anything the owner did not give", () => {
   const cases: Array<[string, (links: Array<Record<string, unknown>>) => unknown, RegExp]> = [
-    ["a changed X address", (l) => l.map((e) => (e.platform === "x" ? { ...e, url: "https://x.com/jqsportsfinals" } : e)), /x\): url must be the owner's address https:\/\/x\.com\/jqsportsfinals/],
+    ["a changed X address", (l) => l.map((e) => (e.platform === "x" ? { ...e, url: "https://x.com/jqsortsfinals" } : e)), /x\): url must be the owner's address https:\/\/x\.com\/jqsportsfinals/],
     ["a trailing slash on YouTube", (l) => l.map((e) => (e.platform === "youtube" ? { ...e, url: `${OWNER_URLS.youtube}/` } : e)), /youtube\): url must be/],
     ["a blog address instead of the marker", (l) => l.map((e) => (e.platform === "blog" ? { ...e, url: SITE } : e)), /blog\): url must be the marker/],
     ["a fifth entry", (l) => [...l, { platform: "x", label: "Again", url: OWNER_URLS.x, order: 5 }], /exactly 4 entries/],
