@@ -29,6 +29,6 @@ Append to `docs/overnight-log.md` after each milestone: time (Central), what was
 
 ## Account links (owner, 2026-12-07 ~02:15 Central)
 
-- Facebook page: `jqsports` (owner: "my facw book is jqsports"), so `https://www.facebook.com/jqsports`.
+- Facebook page: "jq sports" has no username; its address is `https://www.facebook.com/profile.php?id=61595047721213` (found on the owner's signed in Pages list, 2026-12-08; `facebook.com/jqsports` does not open it).
 - YouTube: `https://www.youtube.com/@jqsportsent`. X: `https://x.com/jqsortsfinals` (spelling confirmed by the owner 2026-11-13).
 - No other x.com or facebook.com address found in the vault belongs to the owner; do not use them.

@@ -14,7 +14,7 @@ describe("content/links.json (AC-13, D4)", () => {
       [
         ["youtube", "Subscribe on YouTube", "https://www.youtube.com/@jqsportsent", 1],
         ["blog", "JQ Sports blog", SITE, 2],
-        ["facebook", "Follow on Facebook", "https://www.facebook.com/jqsports", 3],
+        ["facebook", "Follow on Facebook", "https://www.facebook.com/profile.php?id=61595047721213", 3],
         ["x", "Follow on X", "https://x.com/jqsortsfinals", 4],
       ],
     );

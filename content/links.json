@@ -1,6 +1,6 @@
 [
   { "platform": "youtube", "label": "Subscribe on YouTube", "url": "https://www.youtube.com/@jqsportsent", "order": 1 },
   { "platform": "blog", "label": "JQ Sports blog", "url": "SITE_URL", "order": 2 },
-  { "platform": "facebook", "label": "Follow on Facebook", "url": "https://www.facebook.com/jqsports", "order": 3 },
+  { "platform": "facebook", "label": "Follow on Facebook", "url": "https://www.facebook.com/profile.php?id=61595047721213", "order": 3 },
   { "platform": "x", "label": "Follow on X", "url": "https://x.com/jqsortsfinals", "order": 4 }
 ]

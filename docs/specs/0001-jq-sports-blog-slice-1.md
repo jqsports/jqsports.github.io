@@ -36,7 +36,7 @@ The governing contract is spec 0029 in the Agent OS Live vault (`docs/specs/0029
 - **AC-10**: With no PostHog key set, analytics is a no op: no PostHog code runs, no request leaves the page, and the buttons still work as plain links.
 - **AC-11**: The base path and every absolute address (canonical, Open Graph, sitemap, robots) come from `SITE_URL`; with `SITE_URL` unset the default is `https://jqsports.github.io` (base path empty), and a `SITE_URL` with a path (the D6 fallback, for example `https://<user>.github.io/jq-sports`) moves every page and asset under that path.
 - **AC-12**: A post with a missing required field, a `youtubeId` that is not 11 characters of `A-Z a-z 0-9 _ -`, a `description` of 160 characters or more, a `date` that is not a real `YYYY-MM-DD` day, a `league` outside NBA, NFL, other, a duplicate `slug`, or a body under 80 words stops the build with a message naming the file and the problem.
-- **AC-13**: Account buttons and their order come only from `content/links.json`; every URL in it is one the owner gave (YouTube `https://www.youtube.com/@jqsportsent`, Facebook `https://www.facebook.com/jqsports`, X `https://x.com/jqsortsfinals`); each opens in a new tab with `rel="noopener noreferrer"`.
+- **AC-13**: Account buttons and their order come only from `content/links.json`; every URL in it is one the owner gave (YouTube `https://www.youtube.com/@jqsportsent`, Facebook `https://www.facebook.com/profile.php?id=61595047721213`, X `https://x.com/jqsortsfinals`); each opens in a new tab with `rel="noopener noreferrer"`.
 
 Tonight covers milestones M1 to M5. AC-1 (live part), AC-6, AC-7 and the live part of AC-4 and AC-8 need the owner's GitHub organization, a PostHog key and a real post, so tonight they are verified only as far as the local export can show (see `## Build plan`).
 
@@ -123,7 +123,7 @@ Small calls the build needs that 0029 does not spell out were made by the safest
 |---|---|---|---|
 | 1 | `youtube` | Subscribe on YouTube | `https://www.youtube.com/@jqsportsent` |
 | 2 | `blog` | JQ Sports blog | the `SITE_URL` (used for bios, never shown as a button on the blog itself) |
-| 3 | `facebook` | Follow on Facebook | `https://www.facebook.com/jqsports` |
+| 3 | `facebook` | Follow on Facebook | `https://www.facebook.com/profile.php?id=61595047721213` |
 | 4 | `x` | Follow on X | `https://x.com/jqsortsfinals` |
 
 The blog entry carries `"url": "SITE_URL"`, a marker the loader replaces with the configured address. Platforms that render as buttons: `youtube`, `facebook`, `x`, sorted by `order`.
