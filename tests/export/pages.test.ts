@@ -14,8 +14,8 @@ const expected = getAllPosts({ includeDrafts: drafts });
 const draftPosts = getAllPosts({ includeDrafts: true }).filter((p) => p.draft);
 const OWNER = [
   ["youtube", "https://www.youtube.com/@jqsportsent", "Subscribe on YouTube"],
-  ["facebook", "https://www.facebook.com/jqsports", "Follow on Facebook"],
-  ["x", "https://x.com/jqsortsfinals", "Follow on X"],
+  ["facebook", "https://www.facebook.com/profile.php?id=61595047721213", "Follow on Facebook"],
+  ["x", "https://x.com/jqsportsfinals", "Follow on X"],
 ] as const;
 
 function decode(text: string): string {

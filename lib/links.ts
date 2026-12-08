@@ -20,11 +20,11 @@ export interface ButtonLink extends AccountLink {
 /** The marker the blog entry carries in place of its address. */
 export const SITE_URL_MARKER = "SITE_URL";
 
-/** The addresses the owner gave (START-HERE.md, 2026-12-07). Compared as exact text. */
+/** The addresses the owner gave (START-HERE.md, 2026-12-07). Compared as exact text. Facebook corrected 2026-12-08 (the page has no username). */
 export const OWNER_URLS: Readonly<Record<ButtonPlatform, string>> = {
   youtube: "https://www.youtube.com/@jqsportsent",
-  facebook: "https://www.facebook.com/jqsports",
-  x: "https://x.com/jqsortsfinals",
+  facebook: "https://www.facebook.com/profile.php?id=61595047721213",
+  x: "https://x.com/jqsportsfinals",
 };
 
 /** The button labels AC-2 names, and the blog entry's label from the D4 table. */

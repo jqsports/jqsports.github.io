@@ -59,7 +59,7 @@ Stored in `docs/specs/`. The build spec is `docs/specs/0001-jq-sports-blog-slice
 ## Rules
 
 - Every page must build statically: no server code, no route handlers without `export const dynamic = 'force-static'`, no `cookies()` or `headers()`.
-- Account addresses live only in `content/links.json`, with the exact owner URLs (YouTube `@jqsportsent`, Facebook `jqsports`, X `jqsortsfinals`). Never invent or "correct" them.
+- Account addresses live only in `content/links.json`, with the exact owner URLs (YouTube `@jqsportsent`, Facebook `jqsports`, X `jqsportsfinals`). Never invent or "correct" them.
 - Never invent sports facts, scores or video ids. A sample post uses a clearly fake id and stays `draft: true`.
 - Keys by name only (`NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST`). No key value in any file. With no key, analytics does nothing.
 - `posthog-js` loads only through `import()` in `components/Analytics.tsx` (via `startAnalytics()` in `lib/analytics.ts`), never in a first load chunk. An account button is an `<a>` with `data-platform` (`youtube`, `facebook` or `x`) and `data-post-slug`, or its clicks are not counted; render them through `AccountButtons`.
