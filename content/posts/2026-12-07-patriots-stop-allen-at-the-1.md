@@ -2,7 +2,7 @@
 title: "Patriots 26, Bills 24: the goal-line stand that stopped Josh Allen"
 date: 2026-12-07
 slug: patriots-stop-allen-at-the-1
-youtubeId: PLACEHOLDER
+youtubeId: Yyzj3Qf89go
 description: "New England beat Buffalo 26-24 by stopping Josh Allen on fourth and goal from the 1, then ran the clock out. The numbers behind the upset."
 league: NFL
 tags:
@@ -10,10 +10,9 @@ tags:
   - Bills
   - Week 13
 draftBy: Claude
-draft: true
 ---
 
-New England beat Buffalo 26-24 at Gillette Stadium on Sunday, December 6, and the whole game came down to one yard. Late in the fourth quarter the Bills had the ball inside the Patriots' 2. The Patriots made it harder on themselves with two too-many-men penalties in a row, and Buffalo still could not get in. On fourth and goal from the 1, the defense met Josh Allen at the line and held.
+The video above breaks down every touchdown, interception and sack from the game. New England beat Buffalo 26-24 at Gillette Stadium on Sunday, December 6, and the whole game came down to one yard. Late in the fourth quarter the Bills had the ball inside the Patriots' 2. The Patriots made it harder on themselves with two too-many-men penalties in a row, and Buffalo still could not get in. On fourth and goal from the 1, the defense met Josh Allen at the line and held.
 
 ## Why that stop is a big deal
 
